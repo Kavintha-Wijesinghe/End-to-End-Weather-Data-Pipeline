@@ -1,5 +1,22 @@
 # Weather Data Pipeline | Docker, PostgreSQL & dbt
 
+**Engineering portfolio | API ingestion, relational storage and analytical transformations.**
+
+## Project at a glance
+
+```mermaid
+flowchart LR
+    A["WeatherStack or mock data"] --> B["Python ingestion to PostgreSQL"] --> C["dbt staging and analytical models"]
+```
+
+*High-level workflow derived from the project documentation, not a runtime trace.*
+
+## Scope and validation
+
+Manual execution; scheduled DAGs and tests are future work. Mock records are not live observations. Existing implementation and setup notes are retained below. No new performance measurements are claimed.
+
+---
+
 A containerized ELT demonstration that retrieves weather data, stores raw records in PostgreSQL and transforms them into analytical models with dbt.
 
 ## Project scope
