@@ -1,4 +1,15 @@
-# 🌦️ End-to-End Weather Data Pipeline  
+# Weather Data Pipeline | Docker, PostgreSQL & dbt
+
+A containerized ELT demonstration that retrieves weather data, stores raw records in PostgreSQL and transforms them into analytical models with dbt.
+
+## Project scope
+
+The documented workflow is manually triggered. Scheduled Airflow DAGs and data quality tests are future work. Mock fallback data must not be treated as live observations.
+
+The implementation notes below describe the original project. Setup and live performance have not been independently retested during this documentation update.
+
+---
+
 
 <p align="center">
   <img src="./pipeline_architecture.jpeg" alt="Pipeline Architecture" width="70%">
@@ -43,7 +54,7 @@ Before running the project, ensure you have:
 - Docker & Docker Compose v2 installed  
 - Network access for API calls  
 - A valid [WeatherStack](https://weatherstack.com/) API key  
-  *(A sample key is provided; replace it with your own for real-time data.)*
+  Use your own key; do not commit credentials.
 
 ---
 
@@ -51,8 +62,8 @@ Before running the project, ensure you have:
 
 #### 1. Clone the Repository  
 ```bash
-git clone https://github.com/<your-username>/weather-data-pipeline.git
-cd weather-data-pipeline/api_request
+git clone https://github.com/Kavintha-Wijesinghe/End-to-End-Weather-Data-Pipeline.git
+cd End-to-End-Weather-Data-Pipeline/api_request
 ```
 
 #### 2. Update API Key  
@@ -126,7 +137,6 @@ api_request/
 |------|----------|
 | Stop the entire stack | `docker compose down` |
 | Reset PostgreSQL data | `docker compose down -v` |
-| Remove local volume | `sudo rm -rf api_request/postgres_data` |
 | Tail container logs | `docker compose logs db` / `docker compose logs af` / `docker compose logs dbt` |
 
 ---
@@ -135,7 +145,7 @@ api_request/
 
 | Issue | Resolution |
 |-------|-------------|
-| `initdb: directory "/var/lib/postgresql/data" exists but is not empty` | Run `docker compose down -v` before restarting |
+| `initdb: directory "/var/lib/postgresql/data" exists but is not empty` | Back up data and inspect volume configuration; resetting volumes deletes stored data |
 | dbt error `relation "dev.raw_weather_data" does not exist` | Make sure to run the ingestion script (`insert_records.py`) |
 | WeatherStack HTTP 429 (rate limit) | The script automatically falls back to mock data |
 
@@ -149,5 +159,5 @@ api_request/
 ---
 
 ### 📚 Learn More  
-🔗 **GitHub Repository:** [Weather Data Pipeline](https://lnkd.in/gNRrGcdY)  
+  
 Perfect for anyone interested in **data engineering, orchestration, and modern ELT pipelines**.
